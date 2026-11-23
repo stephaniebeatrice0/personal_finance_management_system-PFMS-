@@ -1,88 +1,136 @@
-import { createSlice } from '@reduxjs/toolkit';
-import { getProducts, getApprovedProducts, registerProduct } from './thunk';
+import { createSlice } from "@reduxjs/toolkit";
+import {
+  getMoneyTransactions,
+  addTransaction,
+  editTransaction,
+  deleteMoneyTransaction,
+  fetchTransactionById,
+} from "./thunk";
 
-export interface Products {
-    id: string;
-    code: string;
-    name: string;
-    productClass: string;
-    category: string;
-    packSize: string;
-    unitOfMeasurement: string;
-    productStrength: string;
+export interface Transactions {
+  id: number;
+  type: number;
+  amount: number | string;
+  category: string;
+  description?: string | null;
+  date: string;
 }
 
-interface ProductState {
-    products: Products[];
-    error: any;
-    isProductSuccess: boolean;
-    isProductFail: boolean;
-    isProductCreated: boolean;
-    loading: boolean;
+interface TransactionState {
+  transactions: Transactions[];
+  transaction_object: any[] | null;
+  selectedTransaction: null;
+  error: any;
+  isTransactionSuccess: boolean;
+  isTransactionFail: boolean;
+  isTransactionCreated: boolean;
+  loading: boolean;
 }
 
-const initialState: ProductState = {
-    products: [],
-    error: null,
-    isProductSuccess: false,
-    isProductFail: false,
-    isProductCreated: false,
-    loading: false,
+const initialState: TransactionState = {
+  transactions: [],
+  transaction_object: [],
+  selectedTransaction: null,
+  error: null,
+  isTransactionSuccess: false,
+  isTransactionFail: false,
+  isTransactionCreated: false,
+  loading: false,
 };
 
-const ProductSlice = createSlice({
-    name: 'productSlice',
-    initialState: initialState,
-    reducers: {},
-    extraReducers: (builder) => {
-        builder.addCase(getProducts.fulfilled, (state: ProductState, action: any) => {
-            state.products = action.payload;
-            state.isProductSuccess = true;
-            state.isProductFail = false;
-            state.loading = false;
-        });
+const TransactionSlice = createSlice({
+  name: "transactionSlice",
+  initialState: initialState,
+  reducers: {},
+  extraReducers: (builder) => {
+    builder
+      .addCase(
+        getMoneyTransactions.fulfilled,
+        (state: TransactionState, action: any) => {
+          state.transactions = action.payload;
+          state.isTransactionSuccess = true;
+          state.isTransactionFail = false;
+          state.loading = false;
+        },
+      )
 
-        builder.addCase(getProducts.rejected, (state: ProductState, action: any) => {
-            state.error = action.payload.error || null;
-            state.isProductSuccess = false;
-            state.isProductFail = true;
-            state.loading = false;
-        });
-        builder.addCase(getProducts.pending, (state: ProductState) => {
-            state.loading = true;
-            state.error = null; // Clear any previous error
-        });
-        builder.addCase(getApprovedProducts.fulfilled, (state: ProductState, action: any) => {
-            state.products = action.payload;
-            state.isProductSuccess = true;
-            state.isProductCreated = false;
-        });
+      .addCase(
+        getMoneyTransactions.rejected,
+        (state: TransactionState, action: any) => {
+          state.error = action.payload.error || null;
+          state.isTransactionSuccess = false;
+          state.isTransactionFail = true;
+          state.loading = false;
+        },
+      )
+      .addCase(getMoneyTransactions.pending, (state: TransactionState) => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(
+        deleteMoneyTransaction.fulfilled,
+        (state: TransactionState, action: any) => {
+          state.transactions = state.transactions.filter(
+            (transaction) => transaction.id !== action.payload.id,
+          );
+          state.isTransactionSuccess = true;
+          state.loading = false;
+        },
+      )
+      .addCase(
+        deleteMoneyTransaction.rejected,
+        (state: TransactionState, action: any) => {
+          state.error = action.payload.error || action.error.message;
+          state.isTransactionSuccess = false;
+          state.loading = false;
+        },
+      )
+      .addCase(deleteMoneyTransaction.pending, (state: TransactionState) => {
+        state.loading = true;
+      })
+      .addCase(
+        fetchTransactionById.fulfilled,
+        (state: TransactionState, action: any) => {
+          state.transaction_object = action.payload;
+          state.selectedTransaction = action.payload;
+          state.isTransactionSuccess = true;
+          state.loading = false;
+        },
+      )
+      .addCase(
+        fetchTransactionById.rejected,
+        (state: TransactionState, action: any) => {
+          state.error = action.payload.error || action.error.message;
+          state.isTransactionSuccess = false;
+          state.loading = false;
+        },
+      )
+      .addCase(fetchTransactionById.pending, (state: TransactionState) => {
+        state.loading = true;
+      })
 
-        builder.addCase(getApprovedProducts.rejected, (state: ProductState, action: any) => {
-            state.error = action.payload.error || null;
-            state.isProductSuccess = false;
-            state.isProductCreated = false;
-        });
-        builder.addCase(getApprovedProducts.pending, (state: ProductState) => {
-            state.loading = true;
-            state.error = null; // Clear any previous error
-        });
-        builder.addCase(registerProduct.fulfilled, (state: ProductState, action: any) => {
-            state.products = action.payload;
-            state.isProductSuccess = true;
-            state.isProductCreated = false;
-        });
+      .addCase(
+        addTransaction.fulfilled,
+        (state: TransactionState, action: any) => {
+          state.transactions = action.payload;
+          state.isTransactionSuccess = true;
+          state.isTransactionCreated = false;
+        },
+      )
 
-        builder.addCase(registerProduct.rejected, (state: ProductState, action: any) => {
-            state.error = action.payload.error || null;
-            state.isProductSuccess = false;
-            state.isProductCreated = false;
-        });
-        builder.addCase(registerProduct.pending, (state: ProductState) => {
-            state.loading = true;
-            state.error = null; // Clear any previous error
-        });
-    },
+      .addCase(
+        addTransaction.rejected,
+        (state: TransactionState, action: any) => {
+          state.error = action.payload.error || null;
+          state.isTransactionSuccess = false;
+          state.isTransactionCreated = false;
+        },
+      )
+      .addCase(addTransaction.pending, (state: TransactionState) => {
+        state.loading = true;
+        state.error = null; // Clear any previous error
+      });
+  },
 });
 
-export default ProductSlice.reducer;
+export default TransactionSlice.reducer;

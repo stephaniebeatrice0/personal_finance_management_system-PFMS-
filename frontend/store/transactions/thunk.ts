@@ -1,49 +1,34 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
-import { getAllProducts } from "@/helpers/api_impl";
-import { createProduct } from "@/helpers/api_impl";
-import { updateProduct } from "@/helpers/api_impl";
-import { approvedProducts,  } from "@/helpers/api_impl";
+import {
+  fetchTransaction,
+  getTransactionRecord,
+  createTransaction,
+  updateTransaction,
+  deleteTransaction,
+} from "@/helpers/api_impl";
 
-export const getProducts = createAsyncThunk("product/getProducts", async () => {
-    try{
+export const getMoneyTransactions = createAsyncThunk(
+  "transactions/fetchTransaction",
+  async () => fetchTransaction(),
+);
 
-        const response = await getAllProducts();
+export const fetchTransactionById = createAsyncThunk(
+  "transactions/fetchTransactionById",
+  async ({ id }: { id: string }) => getTransactionRecord(id),
+);
 
-        return response;
-    } catch (error) {
-        return error;
-    }
-})
+export const addTransaction = createAsyncThunk(
+  "transactions/createTransaction",
+  async (transaction: any) => createTransaction(transaction),
+);
 
-export const registerProduct = createAsyncThunk('product/createProduct', async (product: any) => {
-    try {
-        const response = await createProduct(product);
-        // console.log(response);
+export const editTransaction = createAsyncThunk(
+  "transactions/updateTransaction",
+  async ({ id, transaction }: { id: string; transaction: any }) =>
+    updateTransaction(id, transaction),
+);
 
-        return response;
-    } catch (error) {
-        return error;
-    }
-})
-
-export const editProduct = createAsyncThunk('product/updateProduct',  async ({ id, product }: { id: string, product: any }) => {
-    try {
-        const response = await updateProduct(id, product);
-        // console.log(response);
-
-        return response;
-    } catch (error) {
-        return error;
-    }
-})
-
-export const getApprovedProducts = createAsyncThunk('product/getApprovedProducts',  async () => {
-    try {
-        const response = await getAllProducts();
-        // console.log(response);
-
-        return response;
-    } catch (error) {
-        return error;
-    }
-})
+export const deleteMoneyTransaction = createAsyncThunk(
+  "transactions/deleteTransaction",
+  async ({ id }: { id: string }) => deleteTransaction(id),
+);

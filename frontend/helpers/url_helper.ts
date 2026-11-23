@@ -9,6 +9,6 @@ export const CREATE_TRANSACTION = `${config.api.CORE_URL}/transactions`;
 export const EDIT_TRANSACTION = (transactionId: string) =>
   `${config.api.CORE_URL}/transactions/${transactionId}`;
 export const GET_TRANSACTIONS = `${config.api.CORE_URL}/transactions`;
-export const VIEW_TRANSACTION = `${config.api.CORE_URL}/transactions/{id}`;
+export const VIEW_TRANSACTION = (transactionId: string) => `${config.api.CORE_URL}/transactions/${transactionId}`;
 export const DELETE_TRANSACTION = (transactionId: string) =>
   `${config.api.CORE_URL}/transactions/${transactionId}`;
