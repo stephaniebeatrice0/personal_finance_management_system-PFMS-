@@ -35,4 +35,10 @@ class TransactionTypesController extends Controller
 
         return response()->json($transactionType->load('categories'));
     }
+    public function destroy(TransactionType $transactionType): JsonResponse
+    {
+        $transactionType->delete();
+
+        return response()->json(null, 204);
+    }
 }

@@ -19,6 +19,9 @@ return new class extends Migration
             $table->foreignId('transaction_category_id')
                 ->constrained('par_transaction_categories')
                 ->restrictOnDelete();
+            $table->foreignId('currency_id')
+                ->constrained('par_currencies')
+                ->restrictOnDelete();
             $table->decimal('amount', 12, 2);
             $table->string('description')->nullable();
             $table->date('transaction_date')->index();

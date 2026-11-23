@@ -18,6 +18,7 @@ class MoneyTransaction extends Model
     protected $fillable = [
         'transaction_type_id',
         'transaction_category_id',
+        'currency_id',
         'amount',
         'description',
         'transaction_date',
@@ -51,5 +52,9 @@ class MoneyTransaction extends Model
     public function updater(): BelongsTo
     {
         return $this->belongsTo(User::class, 'updated_by');
+    }
+     public function currency(): BelongsTo
+    {
+        return $this->belongsTo(Currency::class, 'currency_id');
     }
 }
