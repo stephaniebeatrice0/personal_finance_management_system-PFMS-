@@ -11,7 +11,7 @@ import {
 } from "@radix-ui/themes";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Add01Icon } from "@hugeicons/core-free-icons";
-import { addTransactionAction } from "@/app/dashboard/transactions/actions";
+import { addTransactionAction } from "@/app/(app)/transactions/actions";
 import type { FormState } from "@/lib/validation";
 
 const CATEGORIES = {

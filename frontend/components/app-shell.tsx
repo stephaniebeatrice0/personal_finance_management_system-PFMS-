@@ -23,15 +23,16 @@ import { UserMenu } from "@/components/user-menu";
 const MAIN_NAV = [
   { href: "/dashboard", label: "Overview", icon: DashboardSquare01Icon },
   {
-    href: "/dashboard/transactions",
+    href: "/transactions",
     label: "Transactions",
     icon: ArrowDataTransferHorizontalIcon,
   },
-  { href: "/dashboard/budgets", label: "Budgets", icon: PieChartIcon },
-  { href: "/dashboard/reports", label: "Reports", icon: Analytics01Icon },
+  { href: "/budgets", label: "Budgets", icon: PieChartIcon },
+  { href: "/reports", label: "Reports", icon: Analytics01Icon },
+  { href: "/configurations", label: "Configurations", icon: Analytics01Icon },
 ];
 const SETTINGS = {
-  href: "/dashboard/settings",
+  href: "/settings",
   label: "Settings",
   icon: Settings02Icon,
 };
