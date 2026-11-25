@@ -19,6 +19,7 @@ class UpdateTransactionsRequest extends FormRequest
         return [
             'transaction_type_id' => ['sometimes', 'integer', 'exists:par_transaction_types,id'],
             'transaction_category_id' => ['sometimes', 'integer', 'exists:par_transaction_categories,id'],
+            'currency_id' =>['sometimes', 'integer', 'exists:par_currencies, id'],
             'amount' => ['sometimes', 'numeric', 'min:0.01', 'max:9999999999.99'],
             'description' => ['nullable', 'string', 'max:255'],
             'transaction_date' => ['sometimes', 'date'],

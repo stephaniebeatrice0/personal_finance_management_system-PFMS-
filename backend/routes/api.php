@@ -3,10 +3,12 @@
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\CurrenciesController;
 use App\Http\Controllers\MoneyTransactionsController;
 use App\Http\Controllers\TransactionCategoriesController;
 use App\Http\Controllers\TransactionTypesController;
 use App\Http\Controllers\UsersController;
+use App\Models\Currency;
 
 //Public
 Route::post('login', [AuthController::class, 'login'])->middleware('throttle:5,1');
@@ -26,4 +28,5 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::apiResource('transaction-types', TransactionTypesController::class);
     Route::apiResource('transaction-categories', TransactionCategoriesController::class);
     Route::apiResource('transactions', MoneyTransactionsController::class);
+    Route::apiResource('currencies', CurrenciesController::class);
 });

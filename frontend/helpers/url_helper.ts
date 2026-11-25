@@ -9,6 +9,37 @@ export const CREATE_TRANSACTION = `${config.api.CORE_URL}/transactions`;
 export const EDIT_TRANSACTION = (transactionId: string) =>
   `${config.api.CORE_URL}/transactions/${transactionId}`;
 export const GET_TRANSACTIONS = `${config.api.CORE_URL}/transactions`;
-export const VIEW_TRANSACTION = (transactionId: string) => `${config.api.CORE_URL}/transactions/${transactionId}`;
+export const VIEW_TRANSACTION = (transactionId: string) =>
+  `${config.api.CORE_URL}/transactions/${transactionId}`;
 export const DELETE_TRANSACTION = (transactionId: string) =>
   `${config.api.CORE_URL}/transactions/${transactionId}`;
+
+//Param-Currencies API URLs
+export const ADD_CURRENCY = `${config.api.CORE_URL}/currencies`;
+export const EDIT_CURRENCY = (currencyId: string) =>
+  `${config.api.CORE_URL}/currencies/${currencyId}`;
+export const GET_CURRENCIES = `${config.api.CORE_URL}/currencies`;
+export const VIEW_CURRENCY = (currencyId: string) =>
+  `${config.api.CORE_URL}/currencies/${currencyId}`;
+export const DELETE_CURRENCY = (currencyId: string) =>
+  `${config.api.CORE_URL}/currencies/${currencyId}`;
+
+//Param-Transaction Types API URLs
+export const ADD_TRANSACTION_TYPE = `${config.api.CORE_URL}/transaction-types`;
+export const EDIT_TRANSACTION_TYPE = (transactionTypeId: string) =>
+  `${config.api.CORE_URL}/transaction-types/${transactionTypeId}`;
+export const GET_TRANSACTION_TYPES = `${config.api.CORE_URL}/transaction-types`;
+export const GET_TRANSACTION_TYPE = (transactionTypeId: string) =>
+  `${config.api.CORE_URL}/transaction-types/${transactionTypeId}`;
+export const DELETE_TRANSACTION_TYPE = (transactionTypeId: string) =>
+  `${config.api.CORE_URL}/transaction-types/${transactionTypeId}`;
+
+//Param-Transaction Categories API URLs
+export const ADD_TRANSACTION_CAT = `${config.api.CORE_URL}/transaction-categories`;
+export const EDIT_TRANSACTION_CAT = (transactionCatId: string) =>
+  `${config.api.CORE_URL}/transaction-categories/${transactionCatId}`;
+export const GET_TRANSACTION_CATS = `${config.api.CORE_URL}/transaction-categories`;
+export const VIEW_TRANSACTION_CAT = (transactionCatId: string) =>
+  `${config.api.CORE_URL}/transaction-categories/${transactionCatId}`;
+export const DELETE_TRANSACTION_CAT = (transactionCatId: string) =>
+  `${config.api.CORE_URL}/transaction-categories/${transactionCatId}`;

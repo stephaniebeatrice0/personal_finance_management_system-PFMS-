@@ -12,8 +12,8 @@ class MoneyTransaction extends Model
     use HasFactory;
     protected $table = 'money_transactions';
 
-    const CREATED_AT = 'created_on';
-    const UPDATED_AT = 'updated_on';
+    const CREATED_AT = 'created_at';
+    const UPDATED_AT = 'updated_at';
 
     protected $fillable = [
         'transaction_type_id',

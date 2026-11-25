@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { Heading, Text } from "@radix-ui/themes";
 import { longDate, money } from "@/lib/finance";
 import { buildWeek, totalIncome, totalSpent } from "@/lib/week";
@@ -9,7 +9,11 @@ import type { Transaction } from "@/lib/types";
 import { AddTransactionDialog } from "@/components/transactions/add-transaction-dialog";
 import { TransactionRow } from "@/components/transactions/transaction-row";
 import { WeekAccordion } from "@/components/transactions/week-accordion";
+import type { RootState } from "@/store";
 import { getMoneyTransactions } from "@/store/transactions/thunk";
+import { getTransactionTypes } from "@/store/parameters/transaction-types/thunk";
+import { getTransactionCategories } from "@/store/parameters/transaction-categories/thunk";
+import { fetchAllCurrencies } from "@/store/parameters/currencies/thunk";
 import { showToast } from "@/helpers/toast_helper";
 
 const CARD =
@@ -17,22 +21,34 @@ const CARD =
 
 export function TransactionsView() {
   const dispatch: any = useDispatch();
-  const [transactions, setTransactions] = useState<Transaction[]>([]);
   const [loading, setLoading] = useState(true);
-  const [now] = useState(() => new Date()); // stable across renders
+  const [now] = useState(() => new Date());
+
+  // Everything below comes from the redux store
+  const rawTransactions = useSelector(
+    (s: RootState) => s.transaction.transactions,
+  );
+  const types = useSelector(
+    (s: RootState) => s.transactionType.transactionTypes,
+  );
+  const categories = useSelector(
+    (s: RootState) => s.transactionCategory.transactionCategories,
+  );
 
   useEffect(() => {
     let cancelled = false;
 
+    // Lookups used to resolve category names/icons and income vs expense
+    dispatch(getTransactionTypes());
+    dispatch(getTransactionCategories());
+    dispatch(fetchAllCurrencies());
+
     const load = async () => {
       try {
         showToast("info", "Fetching transactions...");
-        // unwrap() throws if the thunk was rejected; without it,
-        // dispatch resolves with the error as the payload
-        const data = await dispatch(getMoneyTransactions()).unwrap();
-        if (cancelled) return;
-        setTransactions(data);
-        showToast("success", "Transactions fetched successfully");
+        await dispatch(getMoneyTransactions()).unwrap();
+        if (!cancelled)
+          showToast("success", "Transactions fetched successfully");
       } catch (err: any) {
         if (!cancelled) showToast("error", err?.message ?? String(err));
       } finally {
@@ -45,6 +61,36 @@ export function TransactionsView() {
       cancelled = true;
     };
   }, [dispatch]);
+
+  // Normalise API records into the shape the week helpers and rows expect
+  const transactions = useMemo<Transaction[]>(
+    () =>
+      (rawTransactions ?? []).map((t: any) => {
+        const typeRaw = t.transaction_type_id ?? t.type?.id ?? t.type;
+        const typeName: string | undefined =
+          types.find((ty) => String(ty.id) === String(typeRaw))?.name ??
+          t.transaction_type?.name ??
+          (typeof t.type === "string" ? t.type : undefined);
+
+        const category = categories.find(
+          (c) =>
+            String(c.id) ===
+            String(t.transaction_category_id ?? t.category?.id),
+        );
+
+        return {
+          ...t,
+          type: typeName?.toLowerCase() === "income" ? "income" : "expense",
+          category:
+            category?.name ??
+            t.category?.name ??
+            (typeof t.category === "string" ? t.category : "Uncategorised"),
+          amount: Number(t.amount),
+          date: t.date ?? t.transaction_date,
+        } as Transaction;
+      }),
+    [rawTransactions, types, categories],
+  );
 
   const week = useMemo(() => buildWeek(transactions, now), [transactions, now]);
   const todayItems = week.find((d) => d.isToday)?.items ?? [];
@@ -88,7 +134,7 @@ export function TransactionsView() {
             </dl>
           </div>
 
-          {loading ? (
+          {loading && transactions.length === 0 ? (
             <p className="py-10 text-center italic text-[var(--gray-11)]">
               Loading…
             </p>

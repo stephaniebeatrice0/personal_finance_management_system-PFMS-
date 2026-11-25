@@ -23,6 +23,7 @@ class StoreTransactionsRequest extends FormRequest
                 Rule::exists('par_transaction_categories', 'id')
                     ->where('transaction_type_id', $this->input('transaction_type_id')),
             ],
+            'currency_id'=>['required', 'integer', 'exists:par_currencies,id'],
             'amount' => ['required', 'numeric', 'min:0.01', 'max:9999999999.99'],
             'description' => ['nullable', 'string', 'max:255'],
             'transaction_date' => ['required', 'date'],

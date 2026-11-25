@@ -13,7 +13,7 @@ class MoneyTransactionsController extends Controller
     public function index(): JsonResponse
     {
         return response()->json(
-            MoneyTransaction::with(['type', 'category'])
+            MoneyTransaction::with(['type', 'category', 'currency'])
                 ->latest('transaction_date')
                 ->get()
         );
@@ -25,12 +25,12 @@ class MoneyTransactionsController extends Controller
             $request->validated() + ['created_by' => $request->user()->id]
         );
 
-        return response()->json($transaction->load(['type', 'category']), 201);
+        return response()->json($transaction->load(['type', 'category', 'currency']), 201);
     }
 
     public function show(MoneyTransaction $transaction): JsonResponse
     {
-        return response()->json($transaction->load(['type', 'category']));
+        return response()->json($transaction->load(['type', 'category', 'currency']));
     }
 
     public function update(RequestsUpdateTransactionsRequest $request, MoneyTransaction $transaction): JsonResponse
@@ -39,7 +39,7 @@ class MoneyTransactionsController extends Controller
             $request->validated() + ['updated_by' => $request->user()->id]
         );
 
-        return response()->json($transaction->load(['type', 'category']));
+        return response()->json($transaction->load(['type', 'category', 'currency']));
     }
 
     public function destroy(MoneyTransaction $transaction): JsonResponse
