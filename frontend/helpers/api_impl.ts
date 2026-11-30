@@ -36,7 +36,7 @@ export const deleteTransactionType = (id: string) =>
 
 //Transaction Categories
 export const addTransactionCategory = (transactionCat: any) =>
-  api.create(url.ADD_CURRENCY, transactionCat);
+  api.create(url.ADD_TRANSACTION_CAT, transactionCat);
 export const getTransactionCategory = (id: string) =>
   api.get(url.VIEW_TRANSACTION_CAT(id));
 export const fetchTransactionCats = () => api.get(url.GET_TRANSACTION_CATS);

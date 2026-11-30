@@ -12,7 +12,6 @@ export interface Currency {
   code: string;
   name: string;
   symbol?: string | null;
-  rate?: number | string;
 }
 
 interface CurrencyState {
@@ -72,7 +71,7 @@ const CurrencySlice = createSlice({
         deleteCurrencyRecord.fulfilled,
         (state: CurrencyState, action: any) => {
           state.currencies = state.currencies.filter(
-            (currency) => currency.id !== action.payload.id,
+            (c) => String(c.id) !== String(action.meta.arg.id),
           );
           state.isCurrencySuccess = true;
           state.loading = false;
@@ -110,7 +109,7 @@ const CurrencySlice = createSlice({
       .addCase(
         addNewCurrency.fulfilled,
         (state: CurrencyState, action: any) => {
-          state.currencies = action.payload;
+          // state.currencies = action.payload;
           state.isCurrencySuccess = true;
           state.isCurrencyCreated = true;
           state.loading = false;

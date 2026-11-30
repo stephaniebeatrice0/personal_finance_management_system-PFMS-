@@ -9,16 +9,20 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import {
   Analytics01Icon,
   ArrowDataTransferHorizontalIcon,
+  ArrowDown01Icon,
   ArrowLeftDoubleIcon,
   ArrowRightDoubleIcon,
+  ArrowUp01Icon,
   Cancel01Icon,
   DashboardSquare01Icon,
+  Layers01Icon,
   Menu01Icon,
   PieChartIcon,
   Settings02Icon,
 } from "@hugeicons/core-free-icons";
 import type { User } from "@/lib/types";
 import { UserMenu } from "@/components/user-menu";
+import { CONFIG_ITEMS } from "@/lib/configurations";
 
 const MAIN_NAV = [
   { href: "/dashboard", label: "Overview", icon: DashboardSquare01Icon },
@@ -29,20 +33,20 @@ const MAIN_NAV = [
   },
   { href: "/budgets", label: "Budgets", icon: PieChartIcon },
   { href: "/reports", label: "Reports", icon: Analytics01Icon },
-  { href: "/configurations", label: "Configurations", icon: Analytics01Icon },
 ];
 const SETTINGS = {
   href: "/settings",
   label: "Settings",
   icon: Settings02Icon,
 };
+
+type NavEntry = { href: string; label: string; icon: typeof Settings02Icon };
+
 const STORAGE_KEY = "mm.sidebar";
 
 const NAV_BG = "bg-[var(--accent-4)]";
 const PANEL_SHADOW =
   "shadow-[0_8px_30px_rgba(15,23,42,0.08),0_2px_6px_rgba(15,23,42,0.05)]";
-
-type NavEntry = (typeof MAIN_NAV)[number];
 
 function NavItem({
   item,
@@ -90,6 +94,92 @@ function NavItem({
   );
 }
 
+function ConfigGroup({
+  collapsed,
+  onNavigate,
+}: {
+  collapsed: boolean;
+  onNavigate?: () => void;
+}) {
+  const pathname = usePathname();
+  const groupActive = pathname.startsWith("/configurations");
+  const [open, setOpen] = useState(groupActive);
+
+  useEffect(() => {
+    if (groupActive) setOpen(true);
+  }, [groupActive]);
+
+  if (collapsed) {
+    return (
+      <NavItem
+        item={{
+          href: `/configurations/${CONFIG_ITEMS[0].slug}`,
+          label: "Configurations",
+          icon: Layers01Icon,
+        }}
+        active={groupActive}
+        collapsed
+        onNavigate={onNavigate}
+      />
+    );
+  }
+
+  return (
+    <div>
+      <button
+        type="button"
+        onClick={() => setOpen((o) => !o)}
+        aria-expanded={open}
+        aria-controls="config-submenu"
+        className={[
+          "flex w-full items-center gap-4 rounded-2xl px-4 py-3 text-left text-[15px] text-black",
+          "transition-all duration-150 motion-reduce:transition-none",
+          "hover:bg-white hover:shadow-[0_2px_8px_rgba(15,23,42,0.08)]",
+          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30",
+          groupActive ? "font-semibold" : "font-medium",
+        ].join(" ")}
+      >
+        <HugeiconsIcon icon={Layers01Icon} size={22} className="shrink-0" />
+        <span className="flex-1 truncate">Configurations</span>
+        <HugeiconsIcon
+          icon={open ? ArrowUp01Icon : ArrowDown01Icon}
+          size={16}
+        />
+      </button>
+
+      {open && (
+        <ul
+          id="config-submenu"
+          className="ml-8 mt-1 flex flex-col gap-1 border-l border-black/10 pl-3"
+        >
+          {CONFIG_ITEMS.map((c) => {
+            const href = `/configurations/${c.slug}`;
+            const active = pathname === href;
+            return (
+              <li key={c.slug}>
+                <Link
+                  href={href}
+                  onClick={onNavigate}
+                  aria-current={active ? "page" : undefined}
+                  className={[
+                    "block truncate rounded-xl px-3 py-2 text-[14px] text-black transition-colors",
+                    "hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30",
+                    active
+                      ? "bg-white font-semibold shadow-[0_2px_8px_rgba(15,23,42,0.1)]"
+                      : "",
+                  ].join(" ")}
+                >
+                  {c.label}
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </div>
+  );
+}
+
 function NavList({
   collapsed,
   onNavigate,
@@ -112,6 +202,7 @@ function NavList({
   return (
     <nav aria-label="Main" className="flex flex-1 flex-col gap-2 px-4 py-6">
       {MAIN_NAV.map(render)}
+      <ConfigGroup collapsed={collapsed} onNavigate={onNavigate} />
       <div className="mt-auto border-t border-black/10 pt-4">
         {render(SETTINGS)}
       </div>
