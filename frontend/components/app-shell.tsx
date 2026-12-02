@@ -24,23 +24,50 @@ import type { User } from "@/lib/types";
 import { UserMenu } from "@/components/user-menu";
 import { CONFIG_ITEMS } from "@/lib/configurations";
 
-const MAIN_NAV = [
-  { href: "/dashboard", label: "Overview", icon: DashboardSquare01Icon },
-  {
-    href: "/transactions",
-    label: "Transactions",
-    icon: ArrowDataTransferHorizontalIcon,
-  },
-  { href: "/budgets", label: "Budgets", icon: PieChartIcon },
-  { href: "/reports", label: "Reports", icon: Analytics01Icon },
-];
-const SETTINGS = {
+// const MAIN_NAV = [
+//   { href: "/dashboard", label: "Overview", icon: DashboardSquare01Icon },
+//   {
+//     href: "/transactions",
+//     label: "Transactions",
+//     icon: ArrowDataTransferHorizontalIcon,
+//   },
+//   { href: "/budgets", label: "Budgets", icon: PieChartIcon },
+//   { href: "/reports", label: "Reports", icon: Analytics01Icon },
+// ];
+// const SETTINGS = {
+//   href: "/settings",
+//   label: "Settings",
+//   icon: Settings02Icon,
+// };
+
+type NavEntry = { href: string; label: string; icon: typeof Settings02Icon };
+type SubItem = { href: string; label: string };
+
+const OVERVIEW: NavEntry = {
+  href: "/dashboard",
+  label: "Overview",
+  icon: DashboardSquare01Icon,
+};
+const TRANSACTIONS: NavEntry = {
+  href: "/transactions",
+  label: "Transactions",
+  icon: ArrowDataTransferHorizontalIcon,
+};
+const REPORTS: NavEntry = {
+  href: "/reports",
+  label: "Reports",
+  icon: Analytics01Icon,
+};
+const SETTINGS: NavEntry = {
   href: "/settings",
   label: "Settings",
   icon: Settings02Icon,
 };
 
-type NavEntry = { href: string; label: string; icon: typeof Settings02Icon };
+const BUDGET_ITEMS: SubItem[] = [
+  { href: "/budgets/management", label: "Budget Management" },
+  { href: "/budgets/monitoring", label: "Budget Monitoring" },
+];
 
 const STORAGE_KEY = "mm.sidebar";
 
@@ -94,15 +121,25 @@ function NavItem({
   );
 }
 
-function ConfigGroup({
+function NavGroup({
+  id,
+  label,
+  icon,
+  basePath,
+  items,
   collapsed,
   onNavigate,
 }: {
+  id: string;
+  label: string;
+  icon: typeof Settings02Icon;
+  basePath: string;
+  items: SubItem[];
   collapsed: boolean;
   onNavigate?: () => void;
 }) {
   const pathname = usePathname();
-  const groupActive = pathname.startsWith("/configurations");
+  const groupActive = pathname.startsWith(basePath);
   const [open, setOpen] = useState(groupActive);
 
   useEffect(() => {
@@ -112,11 +149,7 @@ function ConfigGroup({
   if (collapsed) {
     return (
       <NavItem
-        item={{
-          href: `/configurations/${CONFIG_ITEMS[0].slug}`,
-          label: "Configurations",
-          icon: Layers01Icon,
-        }}
+        item={{ href: items[0].href, label, icon }}
         active={groupActive}
         collapsed
         onNavigate={onNavigate}
@@ -124,13 +157,15 @@ function ConfigGroup({
     );
   }
 
+  const submenuId = `${id}-submenu`;
+
   return (
     <div>
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
-        aria-controls="config-submenu"
+        aria-controls={submenuId}
         className={[
           "flex w-full items-center gap-4 rounded-2xl px-4 py-3 text-left text-[15px] text-black",
           "transition-all duration-150 motion-reduce:transition-none",
@@ -139,8 +174,8 @@ function ConfigGroup({
           groupActive ? "font-semibold" : "font-medium",
         ].join(" ")}
       >
-        <HugeiconsIcon icon={Layers01Icon} size={22} className="shrink-0" />
-        <span className="flex-1 truncate">Configurations</span>
+        <HugeiconsIcon icon={icon} size={22} className="shrink-0" />
+        <span className="flex-1 truncate">{label}</span>
         <HugeiconsIcon
           icon={open ? ArrowUp01Icon : ArrowDown01Icon}
           size={16}
@@ -149,16 +184,15 @@ function ConfigGroup({
 
       {open && (
         <ul
-          id="config-submenu"
+          id={submenuId}
           className="ml-8 mt-1 flex flex-col gap-1 border-l border-black/10 pl-3"
         >
-          {CONFIG_ITEMS.map((c) => {
-            const href = `/configurations/${c.slug}`;
-            const active = pathname === href;
+          {items.map((c) => {
+            const active = pathname === c.href;
             return (
-              <li key={c.slug}>
+              <li key={c.href}>
                 <Link
-                  href={href}
+                  href={c.href}
                   onClick={onNavigate}
                   aria-current={active ? "page" : undefined}
                   className={[
@@ -199,10 +233,35 @@ function NavList({
       onNavigate={onNavigate}
     />
   );
+
+  const configItems: SubItem[] = CONFIG_ITEMS.map((c) => ({
+    href: `/configurations/${c.slug}`,
+    label: c.label,
+  }));
+
   return (
     <nav aria-label="Main" className="flex flex-1 flex-col gap-2 px-4 py-6">
-      {MAIN_NAV.map(render)}
-      <ConfigGroup collapsed={collapsed} onNavigate={onNavigate} />
+      {render(OVERVIEW)}
+      {render(TRANSACTIONS)}
+      <NavGroup
+        id="budgets"
+        label="Budgets"
+        icon={PieChartIcon}
+        basePath="/budgets"
+        items={BUDGET_ITEMS}
+        collapsed={collapsed}
+        onNavigate={onNavigate}
+      />
+      {render(REPORTS)}
+      <NavGroup
+        id="config"
+        label="Configurations"
+        icon={Layers01Icon}
+        basePath="/configurations"
+        items={configItems}
+        collapsed={collapsed}
+        onNavigate={onNavigate}
+      />
       <div className="mt-auto border-t border-black/10 pt-4">
         {render(SETTINGS)}
       </div>
