@@ -5,6 +5,7 @@ import { Theme } from "@radix-ui/themes";
 import { IBM_Plex_Serif } from "next/font/google";
 import { cn } from "@/lib/utils";
 import { StoreProvider } from "@/components/providers/store-provider";
+import { NavigationLoader } from "@/components/navigation-loader";
 
 const plexSerif = IBM_Plex_Serif({
   subsets: ["latin"],
@@ -32,7 +33,11 @@ export default function RootLayout({
           scaling="105%"
           panelBackground="solid"
         >
-          <StoreProvider>{children}</StoreProvider>
+          <StoreProvider>
+            {" "}
+            <NavigationLoader />
+            {children}
+          </StoreProvider>
         </Theme>
       </body>
     </html>
