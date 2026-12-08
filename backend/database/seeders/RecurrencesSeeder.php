@@ -2,7 +2,7 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use App\Models\Recurrence;
 use Illuminate\Database\Seeder;
 
 class RecurrencesSeeder extends Seeder
@@ -12,6 +12,8 @@ class RecurrencesSeeder extends Seeder
      */
     public function run(): void
     {
-        //
+        foreach (['One-time', 'Weekly', 'Monthly', 'Custom'] as $name) {
+            Recurrence::firstOrCreate(['name' => $name]);
+        }
     }
 }

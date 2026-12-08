@@ -15,27 +15,24 @@ return new class extends Migration
             $table->id();
             $table->foreignId('user_id')->constrained()->cascadeOnDelete();
             $table->foreignId('parent_id')->nullable()->constrained('budgets')->cascadeOnDelete();
-            $table->foreignId('trans_category_id')->nullable()->constrained('par_transaction_categories')->nullOnDelete();
-            $table->string('scope', 16)->default('overall');      // overall | category
+            $table->foreignId('scope_id')->constrained('par_budget_scopes')->restrictOnDelete();
+            $table->foreignId('trans_category_id')->nullable()
+                ->constrained('par_transaction_categories')->nullOnDelete();
             $table->string('name');
             $table->decimal('amount', 14, 2);
-            $table->foreignId('period_type_id')->constrained('par_recurrences')->cascadeOnDelete();
+            $table->foreignId('period_type_id')->constrained('par_recurrences')->restrictOnDelete();
             $table->date('start_date');
-            $table->date('end_date')->nullable();                
+            $table->date('end_date')->nullable();
             $table->unsignedSmallInteger('duration_months')->nullable();
             $table->text('notes')->nullable();
-            $table->foreignId('created_by')
-                ->constrained('users')
-                ->restrictOnDelete();
-            $table->timestamp('created_at')->useCurrent();
 
-            $table->foreignId('updated_by')
-                ->nullable()
-                ->constrained('users')
-                ->nullOnDelete();
+            $table->foreignId('created_by')->constrained('users')->restrictOnDelete();
+            $table->timestamp('created_at')->useCurrent();
+            $table->foreignId('updated_by')->nullable()->constrained('users')->nullOnDelete();
             $table->timestamp('updated_at')->nullable()->useCurrent()->useCurrentOnUpdate();
-            $table->unique(['parent_id', 'category_id']);
-            $table->index(['user_id', 'scope', 'period_type_id']);
+
+            $table->unique(['parent_id', 'trans_category_id']);
+            $table->index(['user_id', 'scope_id', 'period_type_id']);
         });
     }
 
