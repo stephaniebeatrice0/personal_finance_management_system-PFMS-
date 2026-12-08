@@ -45,9 +45,41 @@ export const DELETE_TRANSACTION_CAT = (transactionCatId: string) =>
   `${config.api.CORE_URL}/transaction-categories/${transactionCatId}`;
 
 //Budget Spend Level API
+export const ADD_BUDGET_SPEND_LEVEL = `${config.api.CORE_URL}/budget-spend-level`;
+export const EDIT_BUDGET_SPEND_LEVEL = (spendLevelId: string) =>
+  `${config.api.CORE_URL}/budget-spend-level/${spendLevelId}`;
+export const GET_BUDGET_SPEND_LEVEL = `${config.api.CORE_URL}/budget-spend-level`;
+export const VIEW_BUDGET_SPEND_LEVEL = (spendLevelId: string) =>
+  `${config.api.CORE_URL}/budget-spend-level/${spendLevelId}`;
+export const DELETE_BUDGET_SPEND_LEVEL = (spendLevelId: string) =>
+  `${config.api.CORE_URL}/budget-spend-level/${spendLevelId}`;
 
 //Budget Scope API
+export const ADD_BUDGET_SCOPE = `${config.api.CORE_URL}/budget-scope`;
+export const EDIT_BUDGET_SCOPE = (scopeId: string) =>
+  `${config.api.CORE_URL}/budget-scope/${scopeId}`;
+export const GET_BUDGET_SCOPE = `${config.api.CORE_URL}/budget-scope`;
+export const VIEW_BUDGET_SCOPE = (scopeId: string) =>
+  `${config.api.CORE_URL}/budget-scope/${scopeId}`;
+export const DELETE_BUDGET_SCOPE = (scopeId: string) =>
+  `${config.api.CORE_URL}/budget-scope/${scopeId}`;
 
 //Budget API
+export const ADD_BUDGET = `${config.api.CORE_URL}/budgets`;
+export const EDIT_BUDGET = (budgetId: string) =>
+  `${config.api.CORE_URL}/budgets/${budgetId}`;
+export const GET_BUDGET = `${config.api.CORE_URL}/budgets`;
+export const VIEW_BUDGET = (budgetId: string) =>
+  `${config.api.CORE_URL}/budgets/${budgetId}`;
+export const DELETE_BUDGET = (budgetId: string) =>
+  `${config.api.CORE_URL}/budgets/${budgetId}`;
 
 //Recurrence Parameter API
+export const ADD_RECURRENCES = `${config.api.CORE_URL}/recurrences`;
+export const EDIT_RECURRENCES = (recurrenceId: string) =>
+  `${config.api.CORE_URL}/recurrences/${recurrenceId}`;
+export const GET_RECURRENCES = `${config.api.CORE_URL}/recurrences`;
+export const VIEW_RECURRENCES = (recurrenceId: string) =>
+  `${config.api.CORE_URL}/recurrences/${recurrenceId}`;
+export const DELETE_RECURRENCES = (recurrenceId: string) =>
+  `${config.api.CORE_URL}/recurrences/${recurrenceId}`;

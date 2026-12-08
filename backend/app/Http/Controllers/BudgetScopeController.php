@@ -5,31 +5,29 @@ namespace App\Http\Controllers;
 use App\Models\BudgetScope;
 use App\Http\Requests\StoreBudgetScopeRequest;
 use App\Http\Requests\UpdateBudgetScopeRequest;
+use Illuminate\Http\JsonResponse;
 
 class BudgetScopeController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(): JsonResponse
     {
-        //
-    }
-
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
+        return response()->json(BudgetScope::orderBy('name')->get());
     }
 
     /**
      * Store a newly created resource in storage.
      */
-    public function store(StoreBudgetScopeRequest $request)
+    public function store(StoreBudgetScopeRequest $request): JsonResponse
     {
-        //
+        $budgetScope = BudgetScope::create($request->validated());
+
+        return response()->json([
+            'message' => 'Budget Scope created successfully.',
+            'data'    => $budgetScope
+        ], 201);
     }
 
     /**
@@ -37,23 +35,20 @@ class BudgetScopeController extends Controller
      */
     public function show(BudgetScope $budgetScope)
     {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(BudgetScope $budgetScope)
-    {
-        //
+        return response()->json($budgetScope);
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(UpdateBudgetScopeRequest $request, BudgetScope $budgetScope)
+    public function update(UpdateBudgetScopeRequest $request, BudgetScope $budgetScope): JsonResponse
     {
-        //
+        $budgetScope->update($request->validated());
+
+        return response()->json([
+            'message' => 'Budget Scope details updated successfully.',
+            'data' => $budgetScope,
+        ]);
     }
 
     /**
@@ -61,6 +56,8 @@ class BudgetScopeController extends Controller
      */
     public function destroy(BudgetScope $budgetScope)
     {
-        //
+        $budgetScope->delete();
+
+        return response()->json(null, 204);
     }
 }
