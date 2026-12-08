@@ -43,3 +43,11 @@ export const VIEW_TRANSACTION_CAT = (transactionCatId: string) =>
   `${config.api.CORE_URL}/transaction-categories/${transactionCatId}`;
 export const DELETE_TRANSACTION_CAT = (transactionCatId: string) =>
   `${config.api.CORE_URL}/transaction-categories/${transactionCatId}`;
+
+//Budget Spend Level API
+
+//Budget Scope API
+
+//Budget API
+
+//Recurrence Parameter API

@@ -14,7 +14,7 @@ class BudgetScopeSeeder extends Seeder
     public function run(): void
     {
        foreach (['Overall', 'Category'] as $name) {
-            BudgetScope::firstOrCreate(['name' => $name]);
+            BudgetScope::firstOrCreate(['name' => $name, 'created_by' => 2]);
         }
     }
 }

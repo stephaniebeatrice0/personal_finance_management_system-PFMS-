@@ -13,7 +13,7 @@ class RecurrencesSeeder extends Seeder
     public function run(): void
     {
         foreach (['One-time', 'Weekly', 'Monthly', 'Custom'] as $name) {
-            Recurrence::firstOrCreate(['name' => $name]);
+            Recurrence::firstOrCreate(['name' => $name, 'created_by' => 2]);
         }
     }
 }
