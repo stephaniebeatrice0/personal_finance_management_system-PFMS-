@@ -12,9 +12,11 @@ class CurrenciesController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index():JsonResponse
+    public function index(): JsonResponse
     {
-        return response()->json(Currency::orderBy('name')->get());
+        return response()->json(
+            Currency::where('is_enabled', 1)->orderBy('name')->get()
+        );
     }
 
     /**
@@ -59,4 +61,3 @@ class CurrenciesController extends Controller
         return response()->json(null, 204);
     }
 }
-

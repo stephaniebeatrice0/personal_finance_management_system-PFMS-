@@ -73,7 +73,10 @@ export const getBudget = (id: string) => api.get(url.VIEW_BUDGET(id));
 export const fetchBudgets = () => api.get(url.GET_BUDGET);
 export const editBudget = (id: string, budget: any) =>
   api.put(url.EDIT_BUDGET(id), budget);
-export const deleteBudget = (id: string) => api.delete(url.DELETE_BUDGET(id));
+export const deleteBudget = (id: number) => api.delete(url.DELETE_BUDGET(id));
+export const budgetOverview = (id: string) => api.get(url.BUDGET_OVERVIEW(id));
+export const fetchAlerts = () => api.get(url.FETCH_ALERTS);
+export const markRead = (budgetId: number) => api.put(url.MARK_READ(budgetId));
 
 // Recurrence API
 export const addRecurrence = (recurrence: any) =>

@@ -71,8 +71,13 @@ export const EDIT_BUDGET = (budgetId: string) =>
 export const GET_BUDGET = `${config.api.CORE_URL}/budgets`;
 export const VIEW_BUDGET = (budgetId: string) =>
   `${config.api.CORE_URL}/budgets/${budgetId}`;
-export const DELETE_BUDGET = (budgetId: string) =>
+export const DELETE_BUDGET = (budgetId: number) =>
   `${config.api.CORE_URL}/budgets/${budgetId}`;
+export const BUDGET_OVERVIEW = (budgetId: string) =>
+  `${config.api.CORE_URL}/budgets/overview/${budgetId}`;
+export const FETCH_ALERTS = `${config.api.CORE_URL}/budgets/alerts`;
+export const MARK_READ = (budgetId: number) =>
+  `${config.api.CORE_URL}/budgets/alerts/${budgetId}/read`;
 
 //Recurrence Parameter API
 export const ADD_RECURRENCES = `${config.api.CORE_URL}/recurrences`;

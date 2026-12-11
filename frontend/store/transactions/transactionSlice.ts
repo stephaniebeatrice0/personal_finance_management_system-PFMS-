@@ -47,7 +47,8 @@ const TransactionSlice = createSlice({
       .addCase(
         getMoneyTransactions.fulfilled,
         (state: TransactionState, action: any) => {
-          state.transactions = action.payload;
+          const p = action.payload;
+          state.transactions = Array.isArray(p) ? p : (p?.data ?? []);
           state.isTransactionSuccess = true;
           state.isTransactionFail = false;
           state.loading = false;
